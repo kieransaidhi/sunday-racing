@@ -780,18 +780,36 @@ sync(pl,0);updCam(100);if(LC){sync(p2,0);updCam(100,p2,cam2,camI2,false)}
 (function loop(now){requestAnimationFrame(loop);const dt=Math.min((now-lt0)/1000,.05);lt0=now;aq(dt);if(REP&&REP.on)try{repStep(dt)}catch(e){}else if(!PZ)try{LC?stepLoc(dt):step(dt)}catch(e){}LC?renderLoc():R.render(sc,cam)})(lt0);
 }
 </script><style>
-#wb{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9000;background:#ffd23f;color:#05080f;border:0;border-radius:10px;padding:12px 16px;font:italic 800 17px var(--disp);cursor:pointer}
-#wo{position:fixed;inset:0;z-index:9999;background:#05080f;color:#f4f6fb;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:600 16px Barlow,sans-serif;text-align:center;padding:12px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
-#wo button,#wo input{font:italic 800 20px var(--disp);border-radius:12px;border:1px solid #ffffff33;background:#142039;color:#fff;padding:12px 18px;touch-action:none}
-#wo input{width:8em;text-align:center;text-transform:uppercase;letter-spacing:.2em;user-select:text;-webkit-user-select:text}
-#wcode{font:italic 800 64px var(--disp);letter-spacing:.15em;color:#ffd23f}
-#wqr{background:#fff;padding:10px;border-radius:8px}
-#wpad{position:absolute;inset:0;display:grid;grid-template:auto 1fr/1fr 1fr 1fr;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
-#wpad header{grid-column:1/4;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center}
-#wpad [data-k].big2{font-size:34px}
-#wpad [data-k].on{filter:brightness(1.8)}
-#wbar{width:100%;height:10px;background:#ffffff1f;border-radius:5px;position:relative}
-#wdot{position:absolute;top:-4px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:9px;background:#ffd23f}
+#wb{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9000;background:linear-gradient(#ffdf6b,#ffc21f);color:#0b1730;border:0;border-radius:40px;padding:13px 22px;font:italic 800 19px var(--disp);box-shadow:0 4px 0 #a87800,0 10px 24px #0008;cursor:pointer}
+#wo{position:fixed;inset:0;z-index:9999;background:radial-gradient(90% 80% at 50% 0,#1d3f73,#0b1730 55%,#05080f);color:#f4f6fb;display:none;flex-direction:column;align-items:center;justify-content:safe center;overflow:auto;font:600 15px Barlow,sans-serif;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#wo button{font:italic 800 18px var(--disp);border-radius:14px;border:1px solid #ffffff26;background:#ffffff12;color:#fff;padding:10px 16px;touch-action:none;cursor:pointer}
+.wcard{width:min(92vw,400px);margin:12px;padding:0 22px 22px;background:#0d1830;border:1px solid #ffffff1f;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px #000a;display:flex;flex-direction:column;align-items:center;gap:12px}
+.wcard:before{content:"";width:calc(100% + 44px);height:18px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/18px 18px}
+.wcard h2{margin:4px 0 0;font:italic 800 32px var(--disp)}
+#wcode{display:flex;gap:8px}#wcode b{width:52px;padding:4px 0;background:#05080f;border-radius:10px;border-bottom:4px solid #ffd23f;font:italic 800 42px var(--disp)}
+#wqr{background:#fff;padding:12px;border-radius:14px}
+#win{width:7em;font:italic 800 40px var(--disp);text-align:center;text-transform:uppercase;letter-spacing:.25em;background:#05080f;color:#ffd23f;border:2px solid #ffffff33;border-radius:14px}
+#wo #wgo{background:#ffc21f;color:#0b1730;width:100%}
+#wpad{position:absolute;inset:0;display:grid;gap:10px;grid-template:auto minmax(0,1fr) auto/1fr 1.2fr 1fr;grid-template-areas:"top top top" "brake mid gas" "foot foot foot";padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));touch-action:none}
+#wpad:not([data-m=tilt]){grid-template-columns:1.4fr .8fr .7fr .9fr;grid-template-areas:"top top top top" "steer mid brake gas" "foot foot foot foot"}
+#wpad[data-m=tilt] .steer,#wpad:not([data-m=stick]) #wstick,#wpad:not([data-m=btn]) #warr,#wpad:not([data-m=tilt]) #wz,#wpad:not([data-m=tilt]) #wwheel{display:none}
+.wtop{grid-area:top;display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap}.wtop div{display:flex;gap:6px}
+#wo .wtop button{padding:7px 12px;font-size:16px}#wo .wtop button.sel{background:#ffd23f;color:#0b1730}
+#wst{font-variant-numeric:tabular-nums}
+#wo .ped{border:0;font-size:32px;border-radius:22px;background:repeating-linear-gradient(#0000 0 16px,#0003 16px 24px),var(--c);box-shadow:inset 0 2px 0 #fff4,0 7px 0 #0009}
+.brake{grid-area:brake;--c:linear-gradient(#ef4438,#8c1710)}.gas{grid-area:gas;--c:linear-gradient(#2fc766,#0c6b31)}
+#wo [data-k].on{transform:translateY(4px);filter:brightness(1.35)}
+.mid{grid-area:mid;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;min-height:0}
+#wwheel{height:min(46vh,30vw);aspect-ratio:1;border-radius:50%;border:14px solid #222c42;box-shadow:0 0 0 3px #ffffff30,inset 0 0 0 3px #0008;position:relative;background:linear-gradient(#0000 44%,#38445f 44% 58%,#0000 58%)}
+#wwheel:before{content:"";position:absolute;top:-14px;left:calc(50% - 6px);width:12px;height:14px;background:#ffd23f}
+#wwheel:after{content:"";position:absolute;inset:36%;border-radius:50%;background:#ff3b30}
+.mid span{display:flex;gap:10px}#wo .mid span button{width:72px;height:54px;border-radius:30px;background:#2b3f70}
+.steer{grid-area:steer;display:flex;align-items:center;justify-content:center;min-width:0}
+#wstick{width:100%;height:min(48vh,150px);border-radius:100px;background:#05080f;border:2px solid #ffffff26;position:relative}
+#wknob{position:absolute;top:50%;left:50%;width:96px;height:96px;margin:-48px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ffe58a,#e0a400);box-shadow:0 8px 18px #000b;pointer-events:none}
+#warr{display:flex;gap:10px;width:100%;height:100%}#wo #warr button{flex:1;font-size:40px;background:#22345f}
+.foot{grid-area:foot;display:flex;gap:12px;align-items:center}#wsens{flex:1;accent-color:#ffd23f;height:28px}
+@media(orientation:portrait){#wpad:after{content:"Turn your phone sideways";position:absolute;bottom:52px;left:0;right:0;color:#ffd23f}}
 </style>
 <button id="wb">📱 Phone wheel</button><div id="wo"></div>
 <script>
@@ -805,7 +823,9 @@ const show=h=>{wo.innerHTML=h;wo.style.display='flex'};
 const hide=()=>wo.style.display='none';
 /* ---- game screen ---- */
 const key=(c,d)=>document.body.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:c,bubbles:true}));
-function apply(m){
+let seq=0;
+function apply(m,c){
+  if(m.n){if(m.n<seq)return;seq=m.n}if(m.t&&c&&c.open)c.send({t:m.t});
   last=performance.now();window.PH=Math.max(-1,Math.min(1,+m.s||0));
   for(const c of ['KeyW','KeyS','Space','KeyE','KeyC','KeyP','KeyT']){const d=!!(m.k&&m.k[c]);if(d!=!!held[c]){held[c]=d;key(c,d)}}
 }
@@ -817,14 +837,14 @@ function host(){
   if(hp)return;
   code=code||store('wheelHost')||gen();store('wheelHost',code);
   hp=new Peer(PRE+code);
-  hp.on('connection',c=>{if(conn)conn.close();conn=c;c.on('data',apply);c.on('open',()=>{say('Phone connected');$('wb').textContent='📱 Wheel connected';setTimeout(hide,900)});c.on('close',()=>{if(conn!==c)return;apply({});say('Phone disconnected. Waiting…');$('wb').textContent='📱 Phone wheel'})});
+  hp.on('connection',c=>{if(conn)conn.close();conn=c;seq=0;c.on('data',m=>apply(m,c));c.on('open',()=>{say('Phone connected');$('wb').textContent='📱 Wheel connected';setTimeout(hide,900)});c.on('close',()=>{if(conn!==c)return;apply({});say('Phone disconnected. Waiting…');$('wb').textContent='📱 Phone wheel'})});
   hp.on('disconnected',()=>{if(hp&&!hp.destroyed)hp.reconnect()});
   hp.on('error',e=>{if(e.type=='unavailable-id'){hp=null;say('Reconnecting…');setTimeout(host,2000)}else say('Connection problem. Check your internet.')});
 }
 function hostUI(){
   host();
   const url=location.href.split(/[?#]/)[0]+'?wheel='+code,web=location.protocol.startsWith('http');
-  show(`<div>${web?'Scan with your phone camera':'Put this file on GitHub Pages first, so your phone can open it'}</div><div id="wqr"${web?'':' hidden'}></div><div>or open the game on your phone, tap “Phone wheel” and enter</div><div id="wcode">${code}</div><div id="wst">${status}</div><div><button id="wx">Close</button> <button id="wsw">Use this device as the wheel</button></div>`);
+  show(`<div class="wcard"><h2>Grab your wheel</h2><div id="wqr"${web?'':' hidden'}></div><div>${web?'Scan with your phone camera, or tap “Phone wheel” there and enter':'Put this on GitHub Pages so your phone can open it. Code:'}</div><div id="wcode">${[...code].map(x=>'<b>'+x+'</b>').join('')}</div><div id="wst">${status}</div><div><button id="wx">Close</button> <button id="wsw">Use this device as wheel</button></div></div>`);
   $('wx').onclick=hide;$('wsw').onclick=()=>{if(hp)hp.destroy();hp=null;store('wheelHost','');code=0;joinUI()};
   const draw=()=>{if($('wqr')&&window.QRCode)new QRCode($('wqr'),{text:url,width:170,height:170})};
   if(window.QRCode)draw();else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=draw;document.head.append(s)}
@@ -832,7 +852,7 @@ function hostUI(){
 /* ---- phone ---- */
 function joinUI(pre){
   try{MUS.muted=true}catch(e){}
-  show(`<div>Enter the code shown on the game screen</div><input id="win" maxlength="4" autocapitalize="characters" autocomplete="off" value="${pre||''}"><button id="wgo">Connect wheel</button><div><button id="wx">Back</button> <button id="wsw">Show a code here instead</button></div>`);
+  show(`<div class="wcard"><h2>Join the race</h2><div>Enter the code on the game screen</div><input id="win" maxlength="4" autocapitalize="characters" autocomplete="off" value="${pre||''}"><button id="wgo">Connect wheel</button><div><button id="wx">Back</button> <button id="wsw">Show a code instead</button></div></div>`);
   $('wx').onclick=hide;$('wsw').onclick=hostUI;
   $('wgo').onclick=async()=>{
     const c=$('win').value.replace(/[^a-z]/gi,'').toUpperCase();if(c.length!=4)return;
@@ -843,37 +863,69 @@ function joinUI(pre){
   };
 }
 function pad(c){
-  let k={},roll=null,zero=null,s=0,dc;
-  show(`<div id="wpad"><header><span id="wst">Connecting…</span><button data-k="KeyP">Pause</button><button data-k="KeyC">Camera</button><button data-k="KeyT">Reset car</button><button id="wz">Center wheel</button><div id="wbar"><div id="wdot"></div></div></header>
-  <button data-k="KeyS" class="big2" style="background:#7a1f1a">Brake</button>
-  <div style="display:grid;gap:10px"><button data-k="Space">Boost</button><button data-k="KeyE">Item</button></div>
-  <button data-k="KeyW" class="big2" style="background:#146b35">Gas</button></div>`);
-  const send=()=>{if(dc&&dc.open)dc.send({s,k})};
+  const load=(n,d)=>{try{return localStorage.getItem(n)||d}catch(e){return d}},save=(n,v)=>{try{localStorage.setItem(n,v)}catch(e){}};
+  let k={},roll=null,zero=null,s=0,dc,mode=load('wMode','tilt'),sens=+load('wSens',4),dir={},n=0,sent='',at=0,pingAt=0;
+  show(`<div id="wpad"><div class="wtop"><span id="wst">Connecting…</span><div><button data-mode="tilt">Tilt</button><button data-mode="stick">Joystick</button><button data-mode="btn">Buttons</button></div><div><button data-k="KeyP">Pause</button><button data-k="KeyC">Camera</button><button data-k="KeyT">Reset</button></div></div>
+  <div class="steer"><div id="wstick"><div id="wknob"></div></div><div id="warr"><button data-d="1">◀</button><button data-d="-1">▶</button></div></div>
+  <button data-k="KeyS" class="ped brake">Brake</button>
+  <div class="mid"><div id="wwheel"></div><span><button data-k="Space">Boost</button><button data-k="KeyE">Item</button></span></div>
+  <button data-k="KeyW" class="ped gas">Gas</button>
+  <div class="foot">Sensitivity<input id="wsens" type="range" min="1" max="10" value="${sens}"><b id="wnum">${sens}</b><button id="wz">Center wheel</button></div></div>`);
+  const state=()=>JSON.stringify([Math.round(s*100),k]);
+  const send=()=>{
+    if(!dc||!dc.open)return;
+    if(dc.dataChannel&&dc.dataChannel.bufferedAmount>200)return;
+    const now=performance.now(),m={s:Math.round(s*100)/100,k,n:++n};
+    if(now-pingAt>500){pingAt=now;m.t=now}
+    dc.send(m);sent=state();at=now;
+  };
+  const setMode=m=>{mode=m;save('wMode',m);s=0;dir={};$('wpad').dataset.m=m;$('wknob').style.left='50%';wo.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('sel',b.dataset.mode==m))};
+  wo.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+  setMode(mode);
+  $('wsens').oninput=e=>{sens=+e.target.value;$('wnum').textContent=sens;save('wSens',sens)};
   addEventListener('deviceorientation',e=>{
     if(e.beta==null)return;
     const b=e.beta*Math.PI/180,g=e.gamma*Math.PI/180;
     roll=Math.atan2(Math.cos(b)*Math.sin(g),Math.sin(b))*180/Math.PI;
     if(zero==null)zero=Math.round(roll/90)*90;
-    const a=((roll-zero+540)%360)-180,m=Math.max(0,Math.abs(a)-3)/32;
-    s=-Math.sign(a)*Math.min(1,m);
-    $('wdot').style.left=(50-s*48)+'%';
+    if(mode!='tilt')return;
+    const a=((roll-zero+540)%360)-180,full=92-7*sens;
+    s=-Math.sign(a)*Math.pow(Math.min(1,Math.max(0,Math.abs(a)-3)/full),1.2);
   });
   $('wz').onclick=()=>zero=roll;
-  wo.querySelectorAll('[data-k]').forEach(b=>{
-    const set=d=>e=>{e.preventDefault();k[b.dataset.k]=d;b.classList.toggle('on',!!d);if(d&&navigator.vibrate)navigator.vibrate(12);send()};
+  const stick=$('wstick'),knob=$('wknob');let sid=null;
+  const move=e=>{
+    if(e.pointerId!==sid)return;
+    const r=stick.getBoundingClientRect(),half=r.width/2-48,x=Math.max(-half,Math.min(half,e.clientX-r.left-r.width/2));
+    knob.style.left=r.width/2+x+'px';
+    s=-Math.max(-1,Math.min(1,x/half*(.5+sens*.12)));send();
+  };
+  const drop=e=>{if(e.pointerId!==sid)return;sid=null;s=0;knob.style.left='50%';send()};
+  stick.onpointerdown=e=>{sid=e.pointerId;stick.setPointerCapture(sid);move(e)};
+  stick.onpointermove=move;stick.onpointerup=stick.onpointercancel=drop;
+  wo.querySelectorAll('[data-k],[data-d]').forEach(b=>{
+    const set=d=>e=>{e.preventDefault();if(b.dataset.k)k[b.dataset.k]=d;else dir[b.dataset.d]=d;b.classList.toggle('on',!!d);if(d&&navigator.vibrate)navigator.vibrate(12);send()};
     b.onpointerdown=set(1);b.onpointerup=b.onpointercancel=b.onpointerleave=set(0);b.oncontextmenu=e=>e.preventDefault();
   });
+  setInterval(()=>{
+    if(mode=='btn'){const t=(dir[1]||0)-(dir[-1]||0);s=!t?0:t*s<0?0:Math.max(-1,Math.min(1,s+t*(.03+.015*sens)))}
+    $('wwheel').style.transform=`rotate(${-s*110}deg)`;
+    if(state()!=sent||performance.now()-at>100)send();
+  },16);
   const say2=t=>$('wst').textContent=t;
   function connect(){
     clearTimeout(timer);if(pp)pp.destroy();
     if(typeof Peer=='undefined')return say2('No internet. Reload the page.');
     const me=pp=new Peer(),retry=t=>{if(me!==pp)return;say2(t);clearTimeout(timer);timer=setTimeout(connect,2500)};
-    me.on('open',()=>{dc=me.connect(PRE+c);dc.on('open',()=>{clearTimeout(timer);say2('Connected to '+c)});dc.on('close',()=>retry('Reconnecting…'))});
+    me.on('open',()=>{dc=me.connect(PRE+c,{reliable:false,serialization:'json'});
+      dc.on('open',()=>{clearTimeout(timer);say2('Connected to '+c)});
+      dc.on('data',m=>{if(m.t)say2(c+' · lag '+Math.round((performance.now()-m.t)/2)+' ms')});
+      dc.on('close',()=>retry('Reconnecting…'))});
     me.on('error',()=>retry('Can’t find '+c+'. Retrying…'));
     timer=setTimeout(()=>retry('Still trying…'),8000);
   }
-  connect();setInterval(send,33);
-  setTimeout(()=>{if(roll==null)say2('No tilt sensor. Allow motion access, then reload.')},4000);
+  connect();
+  setTimeout(()=>{if(roll==null&&mode=='tilt')say2('No tilt sensor. Use Joystick or Buttons.')},4000);
 }
 $('wb').onclick=()=>touch&&!hp?joinUI():hostUI();
 setInterval(()=>{let b=0;try{b=booted}catch(e){}$('wb').style.display=b?'none':''},500);
